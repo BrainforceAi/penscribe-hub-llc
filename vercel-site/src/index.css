@@ -1,0 +1,320 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light, professional maritime palette: white surfaces, navy ink, one royal-blue accent. */
+    --background: 0 0% 100%;
+    --foreground: 218 45% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 218 45% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 45% 11%;
+    --primary: 213 90% 40%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 218 45% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 36%;
+    --accent: 213 90% 40%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214 32% 89%;
+    --input: 214 32% 82%;
+    --ring: 213 90% 40%;
+    --radius: 0.5rem;
+    --chart-1: 213 90% 40%;
+    --chart-2: 37 91% 55%;
+    --chart-3: 215 16% 46%;
+    --chart-4: 199 70% 40%;
+    --chart-5: 218 45% 11%;
+    --font-heading: "Archivo", system-ui, sans-serif;
+    --font-body: "Archivo", system-ui, sans-serif;
+    --font-display: "Archivo", system-ui, sans-serif;
+    --font-mono: "Archivo", system-ui, sans-serif;
+    --sidebar-background: 210 40% 96%;
+    --sidebar-foreground: 218 45% 11%;
+    --sidebar-primary: 213 90% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 32% 91%;
+    --sidebar-accent-foreground: 218 45% 11%;
+    --sidebar-border: 214 32% 89%;
+    --sidebar-ring: 213 90% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: hsl(var(--accent));
+    color: #ffffff;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  /* No 300 ms tap delay and no accidental double-tap zoom on buttons and links. */
+  a,
+  button,
+  select,
+  label,
+  summary {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .page {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 1280px;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .page {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+  @media (min-width: 1280px) {
+    .page {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+
+  /* Headings: sentence case, bold, comfortable line height. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  /* Small eyebrow labels. */
+  .label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .rule-grid {
+    background-image: linear-gradient(
+        to right,
+        hsl(var(--border) / 0.5) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, hsl(var(--border) / 0.35) 1px, transparent 1px);
+    background-size: 25% 100%, 100% 220px;
+  }
+
+  .rich p {
+    margin-bottom: 0.9rem;
+    color: hsl(var(--muted-foreground));
+    line-height: 1.75;
+  }
+  .rich p:last-child {
+    margin-bottom: 0;
+  }
+  .rich strong {
+    color: hsl(var(--foreground));
+    font-weight: 600;
+  }
+  .rich ul {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+  .rich li {
+    position: relative;
+    padding-left: 1.1rem;
+    margin-bottom: 0.45rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .rich li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.7em;
+    width: 6px;
+    height: 2px;
+    background: hsl(var(--accent));
+  }
+  .rich a {
+    color: hsl(var(--accent));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .rich br {
+    display: block;
+    content: "";
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .partner-marquee-wrap {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 5%,
+      #000 95%,
+      transparent
+    );
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  }
+
+  .partner-marquee-track {
+    animation: partner-marquee 95s linear infinite;
+    will-change: transform;
+  }
+
+  .partner-marquee-wrap:hover .partner-marquee-track {
+    animation-play-state: paused;
+  }
+
+  .hero-zoom {
+    animation: hero-zoom 28s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+}
+
+/*
+  Theme remaps for class names written for the earlier dark design. They keep every page on the
+  light palette without editing each file: dark button text becomes white, dark panels become
+  light tints, and white hover fills become the navy ink colour.
+*/
+.text-\[\#041014\],
+.hover\:text-\[\#041014\]:hover {
+  color: #ffffff !important;
+}
+.hover\:bg-white:hover {
+  background-color: hsl(var(--foreground)) !important;
+}
+.hover\:border-white:hover {
+  border-color: hsl(var(--foreground)) !important;
+}
+.bg-card\/40 {
+  background-color: hsl(var(--secondary) / 0.7) !important;
+}
+.bg-\[\#0A1015\] {
+  background-color: hsl(var(--secondary)) !important;
+}
+.from-\[\#0A1015\] {
+  --tw-gradient-from: hsl(var(--secondary)) var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: hsl(var(--secondary) / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+.via-\[\#0A1015\]\/85 {
+  --tw-gradient-stops: var(--tw-gradient-from), hsl(var(--secondary) / 0.88) var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+.to-\[\#0A1015\]\/35 {
+  --tw-gradient-to: hsl(var(--secondary) / 0.4) var(--tw-gradient-to-position) !important;
+}
+
+/*
+  Phones and tablets: readable text, easy-to-tap controls, and no page zoom when a form field is tapped.
+*/
+@media (max-width: 767px) {
+  /* Tiny 8-10 px labels are too small to read on a phone. */
+  [class*="text-[8px]"],
+  [class*="text-[9px]"],
+  [class*="text-[10px]"] {
+    font-size: 0.72rem !important;
+  }
+  /* iOS zooms the page when a field with text smaller than 16 px gets focus. */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+@media (pointer: coarse) {
+  button,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]) {
+    min-height: 44px;
+  }
+  footer a,
+  nav a {
+    display: inline-block;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+}
+
+@keyframes partner-marquee {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .partner-marquee-track,
+  .hero-zoom {
+    animation: none;
+    transform: none;
+  }
+}
